@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome Hub · Pages & Projects Book Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --warm-white: #fffdf8;
+      --bark: #7a4e2d;
+      --bark-light: #a0693a;
+      --bark-dark: #4e2e12;
+      --leaf: #5a7a3a;
+      --leaf-light: #7da055;
+      --leaf-dark: #3d5728;
+      --honey: #d4882a;
+      --honey-light: #f0b04a;
+      --dusty-rose: #c4826a;
+      --sky: #6a9bbf;
+      --parchment: #f0e6d0;
+      --parchment-dark: #d9c8a8;
+      --text-dark: #2e1a0e;
+      --text-mid: #5c3a1e;
+      --text-light: #8a6040;
+      --error: #c0392b;
+      --success: #27ae60;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 15% 25%, rgba(210,180,130,0.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(90,122,58,0.09) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23a08060' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER STRIP ── */
+    .page-header {
+      position: relative;
+      background: linear-gradient(160deg, var(--bark-dark) 0%, var(--bark) 60%, var(--bark-light) 100%);
+      padding: 2rem 2rem 3.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .back-link {
+      position: absolute;
+      top: 1.2rem; left: 1.5rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+      z-index: 2;
+    }
+    .back-link:hover { color: var(--honey-light); }
+    .page-header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 0.28rem 1.1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--honey-light);
+      margin-bottom: 0.6rem;
+      position: relative; z-index: 2;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      text-shadow: 0 3px 18px rgba(0,0,0,0.3);
+      position: relative; z-index: 2;
+    }
+    .page-header h1 em { font-style: italic; color: var(--honey-light); }
+    .page-header .sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.78);
+      margin-top: 0.4rem;
+      position: relative; z-index: 2;
+    }
+    .header-stars { position: absolute; inset: 0; pointer-events: none; }
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:0.3; } 50% { opacity:1; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: relative; z-index: 10;
+      background: var(--leaf-dark);
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--honey);
+      color: var(--bark-dark);
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      position: relative; z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* ── HUB CARDS ROW ── */
+    .hub-intro {
+      text-align: center;
+    }
+    .hub-intro .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--leaf);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .hub-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--bark-dark);
+    }
+    .hub-intro h2 span { color: var(--leaf); }
+    .hub-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--honey), var(--leaf));
+      border-radius: 2px;
+      margin: 0.8rem auto 1rem;
+    }
+    .hub-intro p {
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── TAB NAVIGATION ── */
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: var(--parchment);
+      border: 2px solid var(--parchment-dark);
+      border-radius: 18px;
+      padding: 0.6rem;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 160px;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .tab-btn:hover {
+      background: rgba(255,255,255,0.7);
+      color: var(--bark-dark);
+    }
+    .tab-btn.active {
+      background: var(--warm-white);
+      color: var(--bark-dark);
+      box-shadow: 0 2px 12px rgba(90,60,20,0.12);
+    }
+    .tab-btn.active.reg { border-bottom: 3px solid var(--leaf); }
+    .tab-btn.active.cancel { border-bottom: 3px solid var(--honey); }
+    .tab-btn.active.supply { border-bottom: 3px solid var(--dusty-rose); }
+
+    /* ── PANELS ── */
+    .panel { display: none; }
+    .panel.active { display: block; animation: panelIn 0.35s ease; }
+    @keyframes panelIn {
+      from { opacity:0; transform: translateY(14px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ── SHARED FORM STYLES ── */
+    .form-card {
+      background: var(--warm-white);
+      border: 2px solid var(--parchment-dark);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 4px 8px 32px rgba(90,60,20,0.09);
+    }
+
+    .form-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--bark-dark);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .form-section-title .icon { font-size: 1.5rem; }
+    .form-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      margin-bottom: 1.8rem;
+      line-height: 1.6;
+    }
+
+    .form-divider {
+      border: none;
+      border-top: 1.5px dashed var(--parchment-dark);
+      margin: 1.8rem 0;
+    }
+
+    .field-group {
+      margin-bottom: 1.4rem;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media(max-width:540px) { .field-row { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-mid);
+      margin-bottom: 0.4rem;
+    }
+    label .required { color: var(--dusty-rose); margin-left: 2px; }
+    label .optional {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--cream);
+      border: 1.5px solid var(--parchment-dark);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.97rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--leaf);
+      box-shadow: 0 0 0 3px rgba(90,122,58,0.12);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .age-field { max-width: 120px; }
+
+    /* child blocks */
+    .child-block {
+      background: var(--parchment);
+      border: 1.5px solid var(--parchment-dark);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .child-block h4 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--bark);
+      margin-bottom: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ── CONTACT INFO BOX ── */
+    .contact-info-box {
+      background: linear-gradient(135deg, var(--leaf-dark), var(--leaf));
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1.8rem;
+    }
+    .contact-info-box .ci-title {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .contact-row .ci-icon { font-size: 1.2rem; flex-shrink:0; }
+    .contact-row p { font-size: 0.92rem; color: rgba(255,255,255,0.88); line-height: 1.4; }
+    .contact-row strong { color: #fff; }
+    .contact-row a { color: var(--honey-light); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+
+    /* ── SUBMIT BUTTONS ── */
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--leaf);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 2.2rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(58,87,40,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--leaf-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(58,87,40,0.35);
+    }
+    .btn-primary.honey-btn { background: var(--honey); color: var(--bark-dark); box-shadow: 0 4px 16px rgba(212,136,42,0.3); }
+    .btn-primary.honey-btn:hover { background: var(--honey-light); }
+    .btn-primary.rose-btn { background: var(--dusty-rose); color: #fff; box-shadow: 0 4px 16px rgba(196,130,106,0.3); }
+    .btn-primary.rose-btn:hover { background: #b06a50; }
+
+    .mailto-note {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+    .mailto-note strong { color: var(--text-mid); }
+
+    /* ── SUCCESS FLASH ── */
+    .flash-success {
+      display: none;
+      background: #eaf7ee;
+      border: 1.5px solid #a8d8b9;
+      border-radius: 12px;
+      padding: 1rem 1.3rem;
+      font-size: 0.95rem;
+      color: #1e6e3a;
+      font-weight: 600;
+      margin-top: 1.2rem;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .flash-success.visible { display: flex; }
+
+    /* ── CANCEL NOTE ── */
+    .cancel-alert {
+      background: linear-gradient(135deg, #fff8e6, #ffedc0);
+      border: 2px solid var(--honey-light);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+    .cancel-alert .ca-icon { font-size: 1.6rem; flex-shrink:0; margin-top: 2px; }
+    .cancel-alert p { font-size: 0.93rem; color: var(--text-mid); line-height: 1.65; }
+    .cancel-alert strong { color: var(--bark-dark); }
+
+    /* ── SUPPLY NOTE ── */
+    .supply-alert {
+      background: linear-gradient(135deg, #fdf1ee, #f9ddd7);
+      border: 2px solid var(--dusty-rose);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+    .supply-alert .sa-icon { font-size: 1.6rem; flex-shrink:0; margin-top: 2px; }
+    .supply-alert p { font-size: 0.93rem; color: var(--text-mid); line-height: 1.65; }
+    .supply-alert strong { color: var(--bark-dark); }
+
+    /* ── CURRENT BOOK DISPLAY ── */
+    .book-display {
+      background: var(--parchment);
+      border: 1.5px solid var(--parchment-dark);
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .book-icon { font-size: 2.2rem; flex-shrink:0; }
+    .book-display h4 { font-family:'Playfair Display',serif; font-size:0.85rem; color:var(--text-light); margin-bottom:0.2rem; text-transform:uppercase; letter-spacing:0.08em; }
+    .book-display .book-title { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--bark-dark); font-style:italic; }
+    .book-display .book-empty { font-size:0.93rem; color:var(--text-light); font-style:italic; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--bark-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+    footer strong { color: rgba(255,255,255,0.9); }
+    footer a { color: var(--honey-light); text-decoration: none; }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity:0; transform:translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+	
+	 .back-link img {
+      width: 100px;
+      height: auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="page-header">
+  <div class="header-stars" id="stars"></div>
+  <a href="index.html" class="back-link"><img src="Images/bunny_home.png" alt="← Back to Main Site"></a>
+  <div class="badge">📖 Pages & Projects Homeschool Book Club</div>
+  <h1><em>Welcome</em> &amp; Hub</h1>
+  <p class="sub">Register · Report Cancellations · Request Project Supplies</p>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="#about" onclick="switchTab('register'); return false;">Register</a>
+  <a href="#cancel" onclick="switchTab('cancel'); return false;">Cancellations</a>
+  <a href="#supply" onclick="switchTab('supply'); return false;">Supply Requests</a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HUB INTRO -->
+  <div class="hub-intro fade-in">
+    <p class="section-label">Your family's home base</p>
+    <h2>Pages &amp; Projects <span>Family Hub</span></h2>
+    <div class="hub-divider"></div>
+    <p>Use this page to register your family, report a meeting cancellation, or let Erin know what project supplies you'll need for the current book. Everything in one cozy corner!</p>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar fade-in">
+    <button class="tab-btn reg active" onclick="switchTab('register')">
+      ✏️ New Family Registration
+    </button>
+    <button class="tab-btn cancel" onclick="switchTab('cancel')">
+      📅 Report a Cancellation
+    </button>
+    <button class="tab-btn supply" onclick="switchTab('supply')">
+      🎨 Request Project Supplies
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- PANEL 1: REGISTRATION                      -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="panel-register" class="panel active fade-in">
+    <div class="form-card">
+
+      <h3 class="form-section-title"><span class="icon">👨‍👩‍👧‍👦</span> New Family Registration</h3>
+      <p class="form-subtitle">
+        Welcome to Pages &amp; Projects! Please fill in your family's information below.
+        Your registration will be sent directly to Erin at
+        <strong><a href="/cdn-cgi/l/email-protection#e79795888d82849386898386978680828588888c848b9285a7808a868e8bc984888a" style="color:var(--leaf);"><span class="__cf_email__" data-cfemail="8dfdffe2e7e8eef9feece3e9ecfdeceae8feefe2e2e6eee1f8efcdeae0ece4e1a3eee2e0">[email&#160;protected]</span></a></strong>.
+      </p>
+
+      <form id="reg-form" onsubmit="submitRegistration(event)">
+        <input type="hidden" name="access_key" value="3be72b3c-ca10-479d-859a-178f398320a2">
+        <input type="hidden" name="subject" value="New Family Registration – Pages & Projects Book Club">
+        <input type="hidden" name="from_name" value="Pages & Projects Family Hub">
+
+        <!-- CHILD 1 -->
+        <div class="child-block">
+          <h4>📚 Child #1</h4>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Child's Name <span class="required">*</span></label>
+              <input type="text" id="child1-name" placeholder="First &amp; Last Name" required/>
+            </div>
+            <div class="field-group">
+              <label>Age <span class="required">*</span></label>
+              <input type="number" id="child1-age" placeholder="Age" min="6" max="13" required style="max-width:120px;"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHILD 2 -->
+        <div class="child-block">
+          <h4>📚 Child #2 <span style="font-size:0.85rem;font-weight:400;color:var(--text-light);">(if applicable)</span></h4>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Child's Name <span class="optional">(optional)</span></label>
+              <input type="text" id="child2-name" placeholder="First &amp; Last Name"/>
+            </div>
+            <div class="field-group">
+              <label>Age <span class="optional">(optional)</span></label>
+              <input type="number" id="child2-age" placeholder="Age" min="6" max="13" style="max-width:120px;"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHILD 3 -->
+        <div class="child-block">
+          <h4>📚 Child #3 <span style="font-size:0.85rem;font-weight:400;color:var(--text-light);">(if applicable)</span></h4>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Child's Name <span class="optional">(optional)</span></label>
+              <input type="text" id="child3-name" placeholder="First &amp; Last Name"/>
+            </div>
+            <div class="field-group">
+              <label>Age <span class="optional">(optional)</span></label>
+              <input type="number" id="child3-age" placeholder="Age" min="6" max="13" style="max-width:120px;"/>
+            </div>
+          </div>
+        </div>
+
+        <hr class="form-divider"/>
+
+        <!-- PARENT INFO -->
+        <div class="field-row">
+          <div class="field-group">
+            <label>Parent / Guardian Name <span class="required">*</span></label>
+            <input type="text" id="parent-name" placeholder="Full Name" required/>
+          </div>
+          <div class="field-group">
+            <label>Contact Phone Number <span class="required">*</span></label>
+            <input type="tel" id="parent-phone" placeholder="(000) 000-0000" required/>
+          </div>
+        </div>
+
+        <hr class="form-divider"/>
+
+        <!-- CONTACT INFO BOX -->
+        <div class="contact-info-box">
+          <p class="ci-title">📬 Registration Sent To:</p>
+          <div class="contact-row">
+            <span class="ci-icon">✉️</span>
+            <p><strong>Erin Amanda Schulz</strong> — <a href="/cdn-cgi/l/email-protection#79090b16131c1a0d0a18171d1809181e1c0a1b1616121a150c1b391e14181015571a1614"><span class="__cf_email__" data-cfemail="1a6a6875707f796e697b747e7b6a7b7d7f697875757179766f785a7d777b737634797577">[email&#160;protected]</span></a></p>
+          </div>
+          <div class="contact-row">
+            <span class="ci-icon">📞</span>
+            <p>Questions? Call or text Erin at <strong><a href="tel:2483763383" style="color:var(--honey-light);">(248) 376-3383</a></strong></p>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary">
+            Send Registration ✉️
+          </button>
+          <p class="mailto-note">Your registration will be submitted<br>directly to Erin — no email app needed.</p>
+        </div>
+
+        <div class="flash-success" id="reg-flash">
+          ✅ Registration submitted successfully! Erin will be in touch soon.
+        </div>
+
+      </form>
+    </div>
+  </div><!-- /panel-register -->
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- PANEL 2: CANCELLATION                      -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="panel-cancel" class="panel">
+    <div class="form-card">
+
+      <h3 class="form-section-title"><span class="icon">📅</span> Report a Cancellation</h3>
+      <p class="form-subtitle">
+        Can't make it to this month's meeting? Let Erin know so she can plan accordingly.
+        Cancellations may also be due to weather, library closures, or other circumstances.
+      </p>
+
+      <div class="cancel-alert">
+        <span class="ca-icon">☎️</span>
+        <p>
+          <strong>Cancellation Contact Number:</strong> Use the phone number provided at registration
+          for weather cancellations, library closures, or any other reason. You can also reach
+          Erin directly at <strong><a href="tel:2483763383" style="color:var(--bark);">(248) 376-3383</a></strong>.
+        </p>
+      </div>
+
+      <form id="cancel-form" onsubmit="submitCancellation(event)">
+        <input type="hidden" name="access_key" value="3be72b3c-ca10-479d-859a-178f398320a2">
+        <input type="hidden" name="subject" value="Cancellation Notice – Pages & Projects Book Club">
+        <input type="hidden" name="from_name" value="Pages & Projects Family Hub">
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Parent / Guardian Name <span class="required">*</span></label>
+            <input type="text" id="cancel-name" placeholder="Your Full Name" required/>
+          </div>
+          <div class="field-group">
+            <label>Contact Number <span class="required">*</span></label>
+            <input type="tel" id="cancel-phone" placeholder="(000) 000-0000" required/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Child(ren) Who Will Be Absent <span class="required">*</span></label>
+          <input type="text" id="cancel-children" placeholder="e.g. Emma, Jack" required/>
+        </div>
+
+        <div class="field-group">
+          <label>Reason for Cancellation <span class="required">*</span></label>
+          <select id="cancel-reason" required>
+            <option value="">— Select a reason —</option>
+            <option value="Weather / illness">Weather or illness</option>
+            <option value="Family conflict">Family conflict</option>
+            <option value="Library closure (notified by library)">Library closure (notified by library)</option>
+            <option value="Travel">Travel</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Additional Notes <span class="optional">(optional)</span></label>
+          <textarea id="cancel-notes" placeholder="Any extra details for Erin…"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary honey-btn">
+            Send Cancellation Notice 📅
+          </button>
+          <p class="mailto-note">Your notice will be submitted directly to Erin — no email app needed.</p>
+        </div>
+
+        <div class="flash-success" id="cancel-flash">
+          ✅ Cancellation submitted successfully! Erin has been notified.
+        </div>
+
+      </form>
+    </div>
+  </div><!-- /panel-cancel -->
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- PANEL 3: SUPPLY REQUEST                    -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="panel-supply" class="panel">
+    <div class="form-card">
+
+      <h3 class="form-section-title"><span class="icon">🎨</span> Request Project Supply Materials</h3>
+      <p class="form-subtitle">
+        Let Erin know what materials your family needs for the current book's project.
+        Requests help ensure we're prepared for a fun and creative meeting!
+      </p>
+
+      <div class="supply-alert">
+        <span class="sa-icon">📦</span>
+        <p>
+          <strong>Please submit requests ahead of the meeting</strong> so Erin has time to gather
+          or coordinate supplies. Include as much detail as you can about what you'll need.
+        </p>
+      </div>
+
+      <!-- Current Book Banner -->
+      <div class="book-display">
+        <span class="book-icon">📖</span>
+        <div>
+          <h4>Current Book</h4>
+          <div id="current-book-display" class="book-empty">To be announced — check back soon!</div>
+        </div>
+      </div>
+
+      <form id="supply-form" onsubmit="submitSupply(event)">
+        <input type="hidden" name="access_key" value="3be72b3c-ca10-479d-859a-178f398320a2">
+        <input type="hidden" name="subject" value="Supply Request – Pages & Projects Book Club">
+        <input type="hidden" name="from_name" value="Pages & Projects Family Hub">
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Parent / Guardian Name <span class="required">*</span></label>
+            <input type="text" id="supply-name" placeholder="Your Full Name" required/>
+          </div>
+          <div class="field-group">
+            <label>Contact Number <span class="required">*</span></label>
+            <input type="tel" id="supply-phone" placeholder="(000) 000-0000" required/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Current Book Title <span class="required">*</span></label>
+          <input type="text" id="supply-book" placeholder="Title of the book your child is reading this month" required/>
+        </div>
+
+        <div class="field-group">
+          <label>Project Supply Materials Needed <span class="required">*</span></label>
+          <textarea id="supply-materials" rows="5"
+            placeholder="Please list each supply item you need, e.g.:&#10;• Watercolor paints&#10;• Cardstock (white, 8.5x11)&#10;• Scissors&#10;• Glue sticks (2)"
+            required></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Child's Name(s) This Request Is For <span class="required">*</span></label>
+          <input type="text" id="supply-children" placeholder="e.g. Emma, Jack" required/>
+        </div>
+
+        <div class="field-group">
+          <label>Any Allergies or Special Considerations? <span class="optional">(optional)</span></label>
+          <textarea id="supply-notes" rows="3" placeholder="e.g. latex allergy, prefer non-toxic paints, etc."></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary rose-btn">
+            Send Supply Request 🎨
+          </button>
+          <p class="mailto-note">Your request will be submitted directly to Erin — no email app needed.</p>
+        </div>
+
+        <div class="flash-success" id="supply-flash">
+          ✅ Supply request submitted successfully! Erin will be in touch soon.
+        </div>
+
+      </form>
+    </div>
+  </div><!-- /panel-supply -->
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p><strong>Pages &amp; Projects Homeschool Book Club</strong></p>
+  <p>
+    Rust Library · 380 Old Waterford Road NW, Leesburg, VA 20176
+  </p>
+  <p>
+    Moderator: <strong>Erin Amanda Schulz</strong> ·
+    <a href="/cdn-cgi/l/email-protection#abdbd9c4c1cec8dfd8cac5cfcadbcaccced8c9c4c4c0c8c7dec9ebccc6cac2c785c8c4c6"><span class="__cf_email__" data-cfemail="c2b2b0ada8a7a1b6b1a3aca6a3b2a3a5a7b1a0adada9a1aeb7a082a5afa3abaeeca1adaf">[email&#160;protected]</span></a> ·
+    <a href="tel:2483763383">(248) 376-3383</a>
+  </p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ── Stars ──
+  const sc = document.getElementById('stars');
+  for (let i=0; i<20; i++) {
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*2}s`;
+    sc.appendChild(s);
+  }
+
+  // ── Scroll fade-in ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // ── Tab switching ──
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`.tab-btn.${tab === 'register' ? 'reg' : tab === 'cancel' ? 'cancel' : 'supply'}`).classList.add('active');
+    document.getElementById(`panel-${tab}`).classList.add('active');
+  }
+
+  // ── Check URL hash ──
+  const hash = window.location.hash;
+  if (hash === '#cancel') switchTab('cancel');
+  else if (hash === '#supply') switchTab('supply');
+
+  // ─────────────────────────────────────────────
+  // REGISTRATION FORM → Web3Forms
+  // ─────────────────────────────────────────────
+  async function submitRegistration(e) {
+    e.preventDefault();
+    const c1n = v('child1-name'), c1a = v('child1-age');
+    const c2n = v('child2-name'), c2a = v('child2-age');
+    const c3n = v('child3-name'), c3a = v('child3-age');
+    const pn  = v('parent-name'), pp  = v('parent-phone');
+
+    let message = `NEW FAMILY REGISTRATION\nPages & Projects Homeschool Book Club\n`;
+    message += `════════════════════════════════\n\n`;
+    message += `CHILD #1\nName: ${c1n}\nAge: ${c1a}\n\n`;
+    if(c2n) message += `CHILD #2\nName: ${c2n}\nAge: ${c2a || '—'}\n\n`;
+    if(c3n) message += `CHILD #3\nName: ${c3n}\nAge: ${c3a || '—'}\n\n`;
+    message += `PARENT / GUARDIAN\nName: ${pn}\nContact Number: ${pp}\n\n`;
+    message += `────────────────────────────────\nSent via the Pages & Projects Family Hub`;
+
+    const submitBtn = document.querySelector('#reg-form button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '3be72b3c-ca10-479d-859a-178f398320a2',
+          subject: 'New Family Registration – Pages & Projects Book Club',
+          from_name: 'Pages & Projects Family Hub',
+          name: pn,
+          message: message
+        })
+      });
+      const result = await response.json();
+      if (result.success) {
+        document.getElementById('reg-flash').classList.add('visible');
+        document.getElementById('reg-form').reset();
+      } else {
+        alert('Something went wrong. Please try again or email Erin directly.');
+      }
+    } catch (err) {
+      alert('Network error. Please check your connection and try again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // CANCELLATION FORM → Web3Forms
+  // ─────────────────────────────────────────────
+  async function submitCancellation(e) {
+    e.preventDefault();
+    const name     = v('cancel-name');
+    const phone    = v('cancel-phone');
+    const children = v('cancel-children');
+    const reason   = v('cancel-reason');
+    const notes    = v('cancel-notes');
+
+    let message = `MEETING CANCELLATION NOTICE\nPages & Projects Homeschool Book Club\n`;
+    message += `════════════════════════════════\n\n`;
+    message += `Parent/Guardian: ${name}\nContact Number: ${phone}\n\n`;
+    message += `Child(ren) Absent: ${children}\n`;
+    message += `Reason: ${reason}\n`;
+    if(notes) message += `\nAdditional Notes:\n${notes}\n`;
+    message += `\n────────────────────────────────\nSent via the Pages & Projects Family Hub`;
+
+    const submitBtn = document.querySelector('#cancel-form button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '3be72b3c-ca10-479d-859a-178f398320a2',
+          subject: `Cancellation Notice – ${name}`,
+          from_name: 'Pages & Projects Family Hub',
+          name: name,
+          message: message
+        })
+      });
+      const result = await response.json();
+      if (result.success) {
+        document.getElementById('cancel-flash').classList.add('visible');
+        document.getElementById('cancel-form').reset();
+      } else {
+        alert('Something went wrong. Please try again or contact Erin directly.');
+      }
+    } catch (err) {
+      alert('Network error. Please check your connection and try again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+
+  // ─────────────────────────────────────────────
+  // SUPPLY REQUEST FORM → Web3Forms
+  // ─────────────────────────────────────────────
+  async function submitSupply(e) {
+    e.preventDefault();
+    const name      = v('supply-name');
+    const phone     = v('supply-phone');
+    const book      = v('supply-book');
+    const materials = v('supply-materials');
+    const children  = v('supply-children');
+    const notes     = v('supply-notes');
+
+    let message = `PROJECT SUPPLY REQUEST\nPages & Projects Homeschool Book Club\n`;
+    message += `════════════════════════════════\n\n`;
+    message += `Parent/Guardian: ${name}\nContact Number: ${phone}\n`;
+    message += `Child(ren): ${children}\n\n`;
+    message += `Current Book: ${book}\n\n`;
+    message += `Supplies Needed:\n${materials}\n`;
+    if(notes) message += `\nAllergies / Special Notes:\n${notes}\n`;
+    message += `\n────────────────────────────────\nSent via the Pages & Projects Family Hub`;
+
+    const submitBtn = document.querySelector('#supply-form button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '3be72b3c-ca10-479d-859a-178f398320a2',
+          subject: `Supply Request – ${name}`,
+          from_name: 'Pages & Projects Family Hub',
+          name: name,
+          message: message
+        })
+      });
+      const result = await response.json();
+      if (result.success) {
+        document.getElementById('supply-flash').classList.add('visible');
+        document.getElementById('supply-form').reset();
+      } else {
+        alert('Something went wrong. Please try again or contact Erin directly.');
+      }
+    } catch (err) {
+      alert('Network error. Please check your connection and try again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+
+  // ── Helpers ──
+  function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+</script>
+</body>
+</html>

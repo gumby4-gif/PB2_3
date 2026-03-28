@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rust Library Homeschool Book Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --warm-white: #fffdf8;
+      --bark: #7a4e2d;
+      --bark-light: #a0693a;
+      --bark-dark: #4e2e12;
+      --leaf: #5a7a3a;
+      --leaf-light: #7da055;
+      --leaf-dark: #3d5728;
+      --honey: #d4882a;
+      --honey-light: #f0b04a;
+      --dusty-rose: #c4826a;
+      --sky: #6a9bbf;
+      --parchment: #f0e6d0;
+      --parchment-dark: #d9c8a8;
+      --text-dark: #2e1a0e;
+      --text-mid: #5c3a1e;
+      --text-light: #8a6040;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(210,180,130,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 80%, rgba(90,122,58,0.1) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a08060' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      background: linear-gradient(160deg, var(--bark-dark) 0%, var(--bark) 50%, var(--bark-light) 100%);
+      padding: 0;
+      overflow: hidden;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    /* Decorative forest silhouette */
+    .header-trees {
+      position: absolute;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      height: 120px;
+      overflow: hidden;
+      opacity: 0.25;
+    }
+    .header-trees svg { width: 100%; height: 100%; }
+
+    .header-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:0.3; transform:scale(1); }
+      50% { opacity:1; transform:scale(1.4); }
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.5rem 2rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 0.3rem 1.2rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--honey-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .header-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 3px 20px rgba(0,0,0,0.35);
+    }
+    .header-content h1 em {
+      font-style: italic;
+      color: var(--honey-light);
+    }
+
+    .header-content .tagline {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: rgba(255,255,255,0.82);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .bunny-hero {
+      width: clamp(130px, 18vw, 200px);
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.25);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+      margin-top: 0.8rem;
+      animation: floatBunny 4s ease-in-out infinite;
+    }
+    @keyframes floatBunny {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      background: var(--leaf-dark);
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover {
+      background: var(--honey);
+      color: var(--bark-dark);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      color: var(--leaf);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--bark-dark);
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--leaf); }
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--honey), var(--leaf));
+      border-radius: 2px;
+      margin: 0.8rem 0 1.4rem;
+    }
+
+    /* ── WELCOME SECTION ── */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media(max-width:680px) { .welcome-grid { grid-template-columns: 1fr; } }
+
+    .welcome-text p {
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 1rem;
+    }
+
+    .welcome-card {
+      background: var(--parchment);
+      border: 2px solid var(--parchment-dark);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 4px 6px 24px rgba(90,60,20,0.1);
+    }
+    .welcome-card::before {
+      content: '📚';
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      font-size: 2rem;
+      background: var(--parchment);
+      padding: 0 6px;
+    }
+    .welcome-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--bark-dark);
+      margin-bottom: 1rem;
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .detail-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .detail-row p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .detail-row strong { color: var(--bark-dark); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ── WHAT TO EXPECT ── */
+    .expect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+    @media(max-width:720px) { .expect-grid { grid-template-columns: 1fr; } }
+    @media(min-width:480px) and (max-width:720px) { .expect-grid { grid-template-columns: 1fr 1fr; } }
+
+    .expect-card {
+      background: var(--warm-white);
+      border-radius: 18px;
+      padding: 1.8rem 1.5rem;
+      border: 1.5px solid var(--parchment-dark);
+      box-shadow: 2px 4px 16px rgba(90,60,20,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .expect-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 4px 10px 28px rgba(90,60,20,0.14);
+    }
+    .expect-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+    .expect-card.green::after { background: linear-gradient(90deg, var(--leaf), var(--leaf-light)); }
+    .expect-card.honey::after { background: linear-gradient(90deg, var(--honey), var(--honey-light)); }
+    .expect-card.rose::after { background: linear-gradient(90deg, var(--dusty-rose), #e8aa90); }
+
+    .expect-emoji { font-size: 2.4rem; margin-bottom: 0.9rem; display: block; }
+    .expect-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--bark-dark);
+      margin-bottom: 0.6rem;
+    }
+    .expect-card p {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    /* ── AGES SECTION ── */
+    .ages-section {
+      background: linear-gradient(135deg, var(--leaf-dark) 0%, var(--leaf) 100%);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media(max-width:600px) { .ages-section { grid-template-columns: 1fr; } }
+
+    .ages-section .section-label { color: rgba(255,255,255,0.65); }
+    .ages-section .section-title { color: #fff; }
+    .ages-section .section-title span { color: var(--honey-light); }
+    .ages-section .section-divider { background: linear-gradient(90deg, var(--honey-light), rgba(255,255,255,0.3)); }
+    .ages-section p { color: rgba(255,255,255,0.85); font-size: 1.05rem; line-height: 1.75; max-width: 560px; }
+
+    .age-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+    .age-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 0.7rem 1.4rem;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .age-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--honey-light);
+      line-height: 1;
+    }
+    .age-badge .lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── MODERATOR ── */
+    .moderator-card {
+      background: var(--warm-white);
+      border-radius: 24px;
+      border: 2px solid var(--parchment-dark);
+      box-shadow: 4px 8px 32px rgba(90,60,20,0.1);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media(max-width:600px) { .moderator-card { grid-template-columns: 1fr; } }
+
+    .mod-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--parchment), var(--honey-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border: 3px solid var(--parchment-dark);
+      flex-shrink: 0;
+    }
+    .mod-info .section-label { color: var(--honey); }
+    .mod-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--bark-dark);
+      margin-bottom: 0.25rem;
+    }
+    .mod-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--leaf);
+      margin-bottom: 1rem;
+    }
+    .mod-info p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* ── LOCATION ── */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media(max-width:680px) { .location-grid { grid-template-columns: 1fr; } }
+
+    .map-placeholder {
+      background: var(--parchment);
+      border: 2px solid var(--parchment-dark);
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: var(--text-light);
+    }
+    .map-placeholder .map-icon { font-size: 3rem; }
+    .map-placeholder p { font-family:'Caveat',cursive; font-size:1.1rem; font-weight:600; text-align:center; }
+    .map-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--leaf);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+    .map-link:hover { background: var(--leaf-dark); }
+
+    .location-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .loc-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--warm-white);
+      border: 1.5px solid var(--parchment-dark);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+    .loc-icon { font-size: 1.6rem; flex-shrink:0; }
+    .loc-row h4 { font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--bark-dark); margin-bottom:0.2rem; }
+    .loc-row p { font-size:0.92rem; color:var(--text-light); line-height:1.5; }
+
+    /* ── REGISTER CTA ── */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(160deg, var(--bark-dark), var(--bark));
+      border-radius: 28px;
+      padding: 3.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🍂🍁🍂';
+      position: absolute;
+      top: 18px; left: 24px;
+      font-size: 1.4rem;
+      opacity: 0.3;
+    }
+    .cta-section::after {
+      content: '🍁🍂🍁';
+      position: absolute;
+      bottom: 18px; right: 24px;
+      font-size: 1.4rem;
+      opacity: 0.3;
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.78);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--honey);
+      color: var(--bark-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      padding: 0.9rem 2.4rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(212,136,42,0.4);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      background: var(--honey-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212,136,42,0.5);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bark-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+    footer strong { color: rgba(255,255,255,0.9); }
+    footer a { color: var(--honey-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <!-- Twinkling stars -->
+  <div class="header-stars" id="stars"></div>
+
+  <!-- Tree silhouette -->
+  <div class="header-trees">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,120 50,120 50,60 80,60 80,30 110,30 110,60 140,60 140,120" fill="#fff"/>
+      <polygon points="180,120 220,120 220,50 260,50 260,20 300,20 300,50 340,50 340,120" fill="#fff"/>
+      <polygon points="400,120 430,120 430,65 455,65 455,35 480,35 480,65 505,65 505,120" fill="#fff"/>
+      <polygon points="600,120 650,120 650,40 700,40 700,5 750,5 750,40 800,40 800,120" fill="#fff"/>
+      <polygon points="850,120 890,120 890,55 920,55 920,25 950,25 950,55 980,55 980,120" fill="#fff"/>
+      <polygon points="1050,120 1090,120 1090,60 1120,60 1120,30 1150,30 1150,60 1200,60 1200,120" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div class="header-content">
+    <span class="header-badge">📖 Rust Library · Leesburg, VA</span>
+    <h1><em>Pages & Projects</em><br>Book Club</h1>
+    <p class="tagline">Where every chapter sparks a new adventure ✨</p>
+    <img src="Images/bunny_reading.jpeg" alt="A watercolor bunny reading a book" class="bunny-hero"/>
+  </div>
+</header>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#what-to-expect">What We Do</a>
+  <a href="#ages">Ages</a>
+  <a href="#moderator">Moderator</a>
+  <a href="#location">Location</a>
+  <a href="#join">Join Us</a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- WELCOME -->
+  <section id="about" class="fade-in">
+    <p class="section-label">Welcome, young readers!</p>
+    <h2 class="section-title">A Book Club Built for <span>Curious Minds</span></h2>
+    <div class="section-divider"></div>
+    <div class="welcome-grid">
+      <div class="welcome-text">
+        <p>
+          Every month, young readers from the Leesburg homeschool community gather at the <strong>Rust Library</strong>
+          to share the magic of a great book. We read together, talk together, and then <em>create</em> together.
+        </p>
+        <p>
+          Whether your child is a voracious reader or just discovering the joy of stories, our welcoming club
+          is a wonderful place to build a lifelong love of literature — and make some great friends along the way.
+        </p>
+        <p>
+          Each monthly gathering is a blend of lively book discussion and a hands-on project inspired by the story.
+          No two meetings are ever quite the same!
+        </p>
+      </div>
+      <div class="welcome-card">
+        <h3>At a Glance</h3>
+        <div class="detail-row">
+          <span class="detail-icon">📅</span>
+          <p><strong>Frequency</strong>Once a Month — check calendar for dates</p>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">🏛️</span>
+          <p><strong>Location</strong>Rust Library, Leesburg, VA</p>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">👧🏽👦🏻</span>
+          <p><strong>Ages</strong>Children ages 6 – 13</p>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">👩‍🏫</span>
+          <p><strong>Moderated by</strong>Erin Amanda Schulz</p>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">✅</span>
+          <p><strong>Includes</strong>Book discussion + creative project each session</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT TO EXPECT -->
+  <section id="what-to-expect" class="fade-in">
+    <p class="section-label">Every single month…</p>
+    <h2 class="section-title">What Happens at <span>Each Meeting</span></h2>
+    <div class="section-divider"></div>
+    <div class="expect-grid">
+      <div class="expect-card green">
+        <span class="expect-emoji">📖</span>
+        <h3>Read Together</h3>
+        <p>Each month the group reads a carefully chosen book — a mix of adventure, fantasy, historical fiction,
+        and more — suited for our age range of 6 to 13.</p>
+      </div>
+      <div class="expect-card honey">
+        <span class="expect-emoji">💬</span>
+        <h3>Discuss &amp; Explore</h3>
+        <p>Led by moderator Erin, children share their thoughts, ask questions, and dive deep into characters,
+        themes, and big ideas from the story.</p>
+      </div>
+      <div class="expect-card rose">
+        <span class="expect-emoji">🎨</span>
+        <h3>Create a Project</h3>
+        <p>The fun doesn't stop at words! Each meeting ends with a hands-on project tied to the book — from
+        illustrated maps and dioramas to writing and crafts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGES -->
+  <section id="ages" class="fade-in">
+    <div class="ages-section">
+      <div>
+        <p class="section-label">Who can join?</p>
+        <h2 class="section-title">Open to Ages <span>6 Through 13</span></h2>
+        <div class="section-divider"></div>
+        <p>
+          Our club is designed to welcome a wide range of young readers, from early independent readers
+          discovering chapter books to confident middle-grade readers tackling longer, more complex stories.
+          Books are selected to be engaging and accessible across this age range, and discussions are guided
+          to invite every voice — no matter how big or small.
+        </p>
+      </div>
+      <div class="age-badges">
+        <div class="age-badge">
+          <div class="num">6</div>
+          <div class="lbl">Minimum Age</div>
+        </div>
+        <div class="age-badge">
+          <div class="num">—</div>
+          <div class="lbl">through</div>
+        </div>
+        <div class="age-badge">
+          <div class="num">13</div>
+          <div class="lbl">Maximum Age</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODERATOR -->
+  <section id="moderator" class="fade-in">
+    <p class="section-label">Meet your guide</p>
+    <h2 class="section-title">Club <span>Moderator</span></h2>
+    <div class="section-divider"></div>
+    <div class="moderator-card">
+      <div class="mod-avatar">📚</div>
+      <div class="mod-info">
+        <p class="section-label">Leading Every Conversation</p>
+        <h3 class="mod-name">Erin Amanda Schulz</h3>
+        <p class="mod-title">Book Club Moderator · Pages & Projects</p>
+        <p>
+          Erin Amanda Schulz brings warmth, enthusiasm, and a deep love of children's literature to every
+          monthly gathering. With a gift for drawing out thoughtful conversation from young readers of all
+          levels, Erin creates a welcoming space where every child's perspective is valued and celebrated.
+          Under her guidance, each meeting feels like an adventure of its own — turning pages into
+          projects, and stories into lasting memories.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="fade-in">
+    <p class="section-label">Come find us!</p>
+    <h2 class="section-title">We Meet at <span>Rust Library</span></h2>
+    <div class="section-divider"></div>
+    <div class="location-grid">
+      <div class="map-placeholder">
+        <span class="map-icon">🗺️</span>
+        <p>380 Old Waterford Road NW<br>Leesburg, VA 20176</p>
+        <a href="https://maps.google.com/?q=380+Old+Waterford+Road+NW+Leesburg+VA+20176" target="_blank" class="map-link">
+          Open in Google Maps →
+        </a>
+      </div>
+      <div class="location-details">
+        <div class="loc-row">
+          <span class="loc-icon">🏛️</span>
+          <div>
+            <h4>Rust Library</h4>
+            <p>380 Old Waterford Road NW<br>Leesburg, VA 20176</p>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-icon">📅</span>
+          <div>
+            <h4>Meeting Schedule</h4>
+            <p>Once per month — dates announced each season.<br>Check back for the upcoming schedule!</p>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-icon">⏰</span>
+          <div>
+            <h4>Session Length</h4>
+            <p>Approximately 60–90 minutes per meeting,<br>including discussion and project time.</p>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-icon">🅿️</span>
+          <div>
+            <h4>Parking &amp; Access</h4>
+            <p>Free parking available on-site.<br>The library is fully accessible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" class="cta-section fade-in">
+    <h2>Ready to Turn the Page?</h2>
+    <p>Join us at Rust Library and let your child's reading journey come to life with friends, conversation, and creativity every single month.</p>
+    <a href="register.html" class="cta-btn">
+      Visit the Family Hub →
+    </a>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p><strong>Pages &amp; Projects Homeschool Book Club</strong></p>
+  <p>
+    Held at <a href="https://library.loudoun.gov/branches/rust" target="_blank">Rust Library</a> ·
+    380 Old Waterford Road NW, Leesburg, VA 20176
+  </p>
+  <p>Moderated by <strong>Erin Amanda Schulz</strong> · For children ages 6 – 13</p>
+  <p style="margin-top:0.8rem; font-size:0.8rem; opacity:0.5;">
+    A community homeschool program. Not affiliated with Loudoun County Public Library.
+  </p>
+</footer>
+
+<script>
+  // Generate twinkling stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 30; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = (Math.random() * 3) + 's';
+    star.style.animationDuration = (2 + Math.random() * 2) + 's';
+    starsContainer.appendChild(star);
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
